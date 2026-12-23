@@ -53,7 +53,7 @@ See [variables](/defaults/main.yml) for the full list with raw defaults.
 
 | Variable | Default | Description |
 |----------|---------|--------------|
-| `rsyslog_exporter_version` | `1.1.0` | Version to install, or `latest` to query the GitHub API at runtime. |
+| `rsyslog_exporter_version` | `1.2.0` | Version to install, or `latest` to query the GitHub API at runtime. |
 | `rsyslog_exporter_distrib` | `Linux`, `linux` since 1.2.0 | OS part of the release tarball name. |
 | `rsyslog_exporter_arch` | auto-detected | CPU architecture of the release tarball, from `ansible_facts.architecture` (`x86_64` until 1.1.0, `amd64` since 1.2.0). |
 | `rsyslog_exporter_pkg_name` | computed | Release tarball filename: `rsyslog_exporter_1.1.0_Linux_x86_64.tar.gz`, `rsyslog_exporter-1.2.0.linux-amd64.tar.gz` since 1.2.0. |
@@ -127,7 +127,7 @@ Minimal install on a host that already runs rsyslog.
   roles:
     - role: ansible-apps_rsyslog_exporter # or lotusnoir.base.apps_rsyslog_exporter
   vars:
-    rsyslog_exporter_version: "1.1.0"
+    rsyslog_exporter_version: "1.2.0"
 ```
 
 Install from a locally staged tarball on air-gapped hosts.
@@ -142,7 +142,7 @@ Install from a locally staged tarball on air-gapped hosts.
     - role: ansible-apps_rsyslog_exporter # or lotusnoir.base.apps_rsyslog_exporter
   vars:
     rsyslog_exporter_install_origin: local
-    rsyslog_exporter_local_files: "/opt/offline-pkgs/rsyslog_exporter_1.1.0_Linux_x86_64.tar.gz"
+    rsyslog_exporter_local_files: "/opt/offline-pkgs/rsyslog_exporter-1.2.0.linux-amd64.tar.gz"
 ```
 
 Always track the latest release and expose metrics on a non-default port.
