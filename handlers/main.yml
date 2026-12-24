@@ -8,7 +8,7 @@
   register: __apparmor_reload
   changed_when: "'reloaded' in __apparmor_reload.stdout"
 
-- name: "Restart rsyslog"
+- name: "Restart rsyslog for its exporter"
   ansible.builtin.service:
     name: "rsyslog"
     state: "restarted"

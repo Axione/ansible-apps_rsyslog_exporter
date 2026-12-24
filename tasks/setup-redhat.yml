@@ -15,20 +15,24 @@
   check_mode: false
   register: __selinux_status
 
+# Prints the SELinux types which already have this port
 - name: "Check if SELinux port mapping already exists"
   ansible.builtin.shell: |
     set -o pipefail
-    semanage port -l | grep -w "{{ rsyslog_exporter_web_port }}"
+    semanage port -l | awk -v port="{{ rsyslog_exporter_web_port }}" \
+      '$2 == "tcp" { for (i = 3; i <= NF; i++) { sub(",", "", $i); if ($i == port) print $1 } }'
+  args:
+    executable: /bin/bash
   changed_when: false
-  failed_when: false
   check_mode: false
   register: __semanage_port_check
   when: __selinux_status.stdout in ['Enforcing', 'Permissive']
 
 - name: "Allow rsyslog_exporter port in SELinux"
   ansible.builtin.command:
-    cmd: "semanage port -a -t syslogd_port_t -p tcp {{ rsyslog_exporter_web_port }}"
+    # -m: the port belongs to another type
+    cmd: "semanage port {{ '-m' if __semanage_port_check.stdout | length > 0 else '-a' }} -t syslogd_port_t -p tcp {{ rsyslog_exporter_web_port }}"
   when:
     - __selinux_status.stdout in ['Enforcing', 'Permissive']
-    - __semanage_port_check.rc != 0
+    - "'syslogd_port_t' not in __semanage_port_check.stdout_lines | default([])"
   changed_when: true

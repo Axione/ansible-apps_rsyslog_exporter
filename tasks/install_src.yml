@@ -152,7 +152,7 @@
         owner: root
         group: root
         mode: "0755"
-      notify: "Restart rsyslog"
+      notify: "Restart rsyslog for its exporter"
 
   always:
     - name: "Remove temporary directory"

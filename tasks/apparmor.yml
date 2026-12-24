@@ -17,4 +17,4 @@
   when: __apparmor_dir.stat.isdir | default(false)
   notify:
     - "Reload rsyslogd AppArmor profile"
-    - "Restart rsyslog"
+    - "Restart rsyslog for its exporter"
